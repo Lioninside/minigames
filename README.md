@@ -12,6 +12,7 @@ Webspace hochladen.
 | ⚓ **Hohe See** | [`games/ubootgame/`](games/ubootgame/) | Endlosfahrt über das Meer, Minen und U-Boote ausweichen, 12 Schiffe freischalten |
 | **TrackEditor** | [`games/trackeditor/`](games/trackeditor/) | SVG-Schienennetz-Editor mit Weichen, Validierung, Testfahrt und Level-Export |
 | **Stellwerksim** | [`games/stellwerksim/`](games/stellwerksim/) | SVG-Stellwerk mit freiem Betrieb oder Personenverkehr, fuenf Zuegen, Weichen und Kollisionsgefahr |
+| 🚋 **Züri-Tram-Router** | [`games/zueritram/`](games/zueritram/) | Schnellste Tramverbindung zwischen zwei Zürcher Haltestellen planen, Vergleich mit dem echten Fahrplan (werktags 11:00) |
 | ✅ **Family Habit Tracker** | [`games/familyhabittracker/`](games/familyhabittracker/) | Habit-Tracker fuer den Touchscreen zuhause: M, N, L und C tragen per PIN ein, was sie heute erledigt haben |
 
 Details zu Steuerung und Spielregeln stehen jeweils in der README des Spiels.
@@ -35,7 +36,8 @@ Details zu Steuerung und Spielregeln stehen jeweils in der README des Spiels.
     ├── familyhabittracker/     Family Habit Tracker (Touch-Oberflaeche, kein Spiel)
     ├── xcoaster/               Endless Coaster (index.html + js/-Module)
     ├── ubootgame/              Hohe See (index.html + js/-Module)
-    └── stellwerksim/           Stellwerksim (SVG-Simulation)
+    ├── stellwerksim/           Stellwerksim (SVG-Simulation)
+    └── zueritram/              Züri-Tram-Router (Fahrplan-Quiz, HTML + SVG)
 ```
 
 Grundsatz: **Ein Spiel = ein Ordner unter `games/`.** Die Spiele kennen sich gegenseitig nicht und

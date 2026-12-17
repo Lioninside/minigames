@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zueri-Tram-Router: Finde die schnellste Tramverbindung zwischen zwei Zuercher Haltestellen und vergleiche sie mit dem echten Fahrplan um 11 Uhr.">
+<title>Züri-Tram-Router</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+  <header class="top">
+    <div>
+      <p class="eyebrow"><a href="../../">Minigames</a> · Tramrätsel</p>
+      <h1>Züri-Tram-Router</h1>
+      <p class="lede">
+        Zwei Haltestellen werden ausgelost. Plane die schnellste Tramverbindung mit Umsteigen –
+        danach wird sie mit dem echten Fahrplan um 11:00 Uhr an einem Werktag verglichen.
+      </p>
+    </div>
+    <dl class="stats">
+      <div><dt>Runden</dt><dd id="statRounds">0</dd></div>
+      <div><dt>Punkte</dt><dd id="statPoints">0</dd></div>
+      <div><dt>Volltreffer</dt><dd id="statPerfect">0</dd></div>
+    </dl>
+  </header>
+
+  <!-- 1. Aufgabe -->
+  <section class="panel task" aria-labelledby="taskTitle">
+    <h2 id="taskTitle" class="visually-hidden">Aufgabe</h2>
+    <div class="endpoints">
+      <div class="endpoint">
+        <span class="lbl">Start</span>
+        <strong id="startName">–</strong>
+        <span class="lines" id="startLines"></span>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="endpoint">
+        <span class="lbl">Ziel</span>
+        <strong id="endName">–</strong>
+        <span class="lines" id="endLines"></span>
+      </div>
+    </div>
+    <div class="task-row">
+      <p class="when">Vergleichsfahrplan: <strong id="compareWhen">–</strong>, 11:00 Uhr</p>
+      <div class="task-actions">
+        <label>Schwierigkeit
+          <select id="difficulty">
+            <option value="0">Leicht – direkt möglich</option>
+            <option value="1" selected>Mittel – mind. 1× umsteigen</option>
+            <option value="2">Schwer – mind. 2× umsteigen</option>
+          </select>
+        </label>
+        <button type="button" id="btnNew" class="primary">Neue Aufgabe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Route bauen -->
+  <section class="panel builder" aria-labelledby="buildTitle">
+    <h2 id="buildTitle">Deine Route</h2>
+    <svg id="routeSvg" role="img" aria-label="Schema deiner Route" viewBox="0 0 900 120" preserveAspectRatio="xMinYMid meet"></svg>
+    <ol id="legList" class="legs"></ol>
+
+    <div id="step" class="step"></div>
+
+    <div class="builder-actions">
+      <button type="button" id="btnUndo" class="ghost">Letzten Abschnitt entfernen</button>
+      <button type="button" id="btnClear" class="ghost">Route leeren</button>
+    </div>
+  </section>
+
+  <!-- 3. Pruefen -->
+  <section class="panel check" aria-labelledby="checkTitle">
+    <div class="check-head">
+      <h2 id="checkTitle">Prüfen</h2>
+      <button type="button" id="btnCheck" class="primary" disabled>Mit Fahrplan vergleichen</button>
+    </div>
+    <div id="result" class="result" aria-live="polite">
+      <p class="dim">Baue zuerst eine Route bis zum Ziel.</p>
+    </div>
+  </section>
+
+  <footer>
+    Fahrplanabfrage über <a href="https://transport.opendata.ch" target="_blank" rel="noopener">transport.opendata.ch</a>
+    (offizielle Schweizer Fahrplandaten), nur Tram, immer Werktag 11:00 Uhr. Zum Nachschauen gibt es nach
+    dem Prüfen einen Link zu sbb.ch. Die Haltestellenliste im Spiel ist eine Näherung und kann
+    einzelne Zwischenhalte auslassen.
+  </footer>
+</main>
+
+<datalist id="stopOptions"></datalist>
+
+<script src="js/network.js"></script>
+<script src="js/router.js"></script>
+<script src="js/timetable.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
